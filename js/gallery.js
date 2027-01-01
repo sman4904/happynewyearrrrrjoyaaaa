@@ -22,39 +22,39 @@
 
     const CONFIG = {
         gallerySelector: "#memory-gallery",
-        hintText: "Tap a box to reveal a memory",
+        hintText: "Tap a box for a little compliment",
 
         // Replace these files with your own photos (keep the paths).
         memories: [
             {
-                image: "assets/images/memory-1.jpg",
-                caption: "Those eyes though",
-                date: "A special memory"
-            },
-            {
-                image: "assets/images/memory-2.jpg",
-                caption: "Glowing like a dream",
-                date: "A little happiness"
-            },
-            {
-                image: "assets/images/memory-3.jpg",
-                caption: "Too pretty for words",
-                date: "Never forgotten"
-            },
-            {
-                image: "assets/images/memory-4.jpg",
-                caption: "Literally a work of art",
-                date: "A little forever"
+                image: "assets/images/memory-6.jpg",
+                caption: "Pretty in lavender",
+                date: "That flower & smile"
             },
             {
                 image: "assets/images/memory-5.jpg",
-                caption: "Pure elegance",
-                date: "My favourite kind"
+                caption: "Pure sunshine energy",
+                date: "Love that side braid"
             },
             {
-                image: "assets/images/memory-6.jpg",
-                caption: "My favourite smile",
-                date: "2027"
+                image: "assets/images/memory-4.jpg",
+                caption: "That hair-up look",
+                date: "Bow earrings & smirk"
+            },
+            {
+                image: "assets/images/memory-3.jpg",
+                caption: "White & gold dream",
+                date: "So soft & graceful"
+            },
+            {
+                image: "assets/images/memory-1.jpg",
+                caption: "Pretty in pink",
+                date: "Jhumkas & tiny bindi"
+            },
+            {
+                image: "assets/images/memory-2.jpg",
+                caption: "Outshining the night",
+                date: "Prettiest eyes ever"
             }
         ],
 

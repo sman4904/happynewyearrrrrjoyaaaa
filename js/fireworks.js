@@ -37,9 +37,9 @@
     const TAU = Math.PI * 2;
 
     const MESSAGES = [
-        "Here's to all the beautiful days ahead ♡",
-        "May all your little dreams come true ✨",
-        "And may you always have a reason to smile ♡"
+        "Here's to getting to know the prettiest girl in 2027 ♡",
+        "You really have the sweetest vibe and brightest smile ✨",
+        "I'm seriously so excited for every chat we have next ♡"
     ];
 
     /* Pacing: the whole show (click → Continue unlock) is ~8.5 s.

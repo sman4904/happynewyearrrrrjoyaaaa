@@ -56,7 +56,7 @@
 
     const REVEAL_TEXT = {
         initial: "Pull the little heart down to see what's inside.",
-        revealed: "A little surprise for you ♡"
+        revealed: "Seriously, the prettiest girl — those eyes are unreal ♡"
     };
 
     const REDUCED_MOTION = window.matchMedia(
