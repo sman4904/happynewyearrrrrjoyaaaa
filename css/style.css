@@ -12,24 +12,25 @@
 
 :root {
 
-    /* Gentle night with lights: luminous royal blue + violet + gold.
-       Deliberately bright and saturated — never black or near-black. */
-    --blue-deep: #141f7a;
-    --blue-dark: #1b2f9e;
-    --blue-main: #2550dc;
-    --blue-bright: #4b86ff;
+    /* Dreamy celestial twilight: velvety midnight indigo, soft plum,
+       misty lavender, blush rose, and warm champagne starlight. */
+    --blue-deep: #181338;
+    --blue-dark: #251d52;
+    --blue-main: #4a3f8f;
+    --blue-bright: #98b8ff;
 
-    --purple-deep: #3a1e86;
-    --purple-main: #7a45cf;
-    --purple-light: #b791ff;
+    --purple-deep: #2f1c4e;
+    --purple-main: #724e9c;
+    --purple-light: #d6b6ff;
 
-    --gold: #ffd77c;
-    --gold-light: #fff2c8;
-    --gold-dark: #c58b32;
+    --rose-mist: #f2b7d4;
+    --gold: #ffe09a;
+    --gold-light: #fff5db;
+    --gold-dark: #c99446;
 
     --white: #ffffff;
-    --white-soft: #f4f0ff;
-    --white-muted: rgba(255, 255, 255, 0.88);
+    --white-soft: #f9f3ff;
+    --white-muted: rgba(255, 248, 255, 0.88);
 
     --font-heading: "Playfair Display", Georgia, serif;
     --font-script: "Great Vibes", "Segoe Script", cursive;
@@ -37,21 +38,21 @@
 
     --scene-transition: 1.1s;
 
-    /* High-contrast text: a soft dark-blue footing keeps white lettering
-       crisp on the luminous sky while the pale halo keeps it glowing. */
+    /* High-contrast dreamy text: soft velvet plum footing keeps white
+       lettering crisp while the pale starlight halo keeps it glowing. */
     --text-shadow:
-        0 2px 16px rgba(9, 14, 74, 0.5),
-        0 0 26px rgba(255, 255, 255, 0.2);
+        0 2px 18px rgba(18, 10, 42, 0.62),
+        0 0 28px rgba(240, 210, 255, 0.28);
 
     --gold-glow:
-        0 0 14px rgba(255, 214, 128, 0.5),
-        0 0 34px rgba(255, 186, 84, 0.3),
-        0 2px 12px rgba(12, 16, 80, 0.45);
+        0 0 16px rgba(255, 224, 154, 0.56),
+        0 0 38px rgba(245, 186, 152, 0.34),
+        0 2px 14px rgba(18, 10, 42, 0.52);
 
     --glass-shadow:
-        0 18px 44px rgba(8, 12, 66, 0.32),
-        0 0 26px rgba(140, 160, 255, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        0 20px 48px rgba(12, 8, 34, 0.42),
+        0 0 30px rgba(212, 168, 255, 0.2),
+        inset 0 1px 0 rgba(255, 245, 255, 0.28);
 }
 
 
@@ -81,14 +82,14 @@ body {
     font-family: var(--font-body);
     color: var(--white);
 
-    /* Luminous night: azure → royal blue → violet with warm light rising
-       from the horizon and pale glow blooms in the corners. */
+    /* Dreamy velvet twilight sky: misty blush & lilac nebula clouds melting
+       through deep dusk-indigo into warm champagne-peach starlight below. */
     background:
-        radial-gradient(ellipse 80% 55% at 50% 108%, rgba(255, 198, 112, 0.5) 0%, rgba(255, 168, 86, 0.16) 36%, transparent 66%),
-        radial-gradient(ellipse 60% 50% at 8% 6%, rgba(128, 186, 255, 0.62) 0%, transparent 58%),
-        radial-gradient(ellipse 56% 56% at 93% 14%, rgba(214, 156, 255, 0.55) 0%, transparent 60%),
-        radial-gradient(ellipse 92% 70% at 50% 56%, rgba(96, 134, 255, 0.4) 0%, transparent 68%),
-        linear-gradient(158deg, #1c3ecb 0%, #2b57e2 32%, #5046d8 66%, #7442c2 100%);
+        radial-gradient(ellipse 86% 52% at 50% 108%, rgba(255, 206, 166, 0.42) 0%, rgba(235, 152, 186, 0.2) 38%, transparent 68%),
+        radial-gradient(ellipse 62% 54% at 10% 10%, rgba(138, 164, 242, 0.34) 0%, rgba(112, 102, 204, 0.14) 44%, transparent 70%),
+        radial-gradient(ellipse 58% 54% at 92% 16%, rgba(238, 166, 214, 0.34) 0%, rgba(164, 104, 198, 0.14) 44%, transparent 70%),
+        radial-gradient(ellipse 76% 62% at 48% 48%, rgba(154, 114, 214, 0.28) 0%, transparent 68%),
+        linear-gradient(164deg, #161133 0%, #241a4b 28%, #3c2663 58%, #5b326c 84%, #6c3b67 100%);
 
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -130,10 +131,10 @@ canvas {
     z-index: 0;
 
     background:
-        radial-gradient(ellipse at 50% 88%, rgba(255, 196, 116, 0.2), transparent 46%),
-        radial-gradient(ellipse at 50% 30%, rgba(150, 170, 255, 0.18), transparent 58%),
-        radial-gradient(ellipse at 14% 42%, rgba(86, 152, 255, 0.24), transparent 56%),
-        radial-gradient(ellipse at 88% 36%, rgba(196, 130, 255, 0.24), transparent 56%);
+        radial-gradient(ellipse 74% 44% at 50% 94%, rgba(255, 206, 162, 0.22), transparent 52%),
+        radial-gradient(ellipse 60% 42% at 50% 24%, rgba(210, 178, 255, 0.16), transparent 62%),
+        radial-gradient(ellipse 52% 48% at 14% 44%, rgba(132, 168, 255, 0.2), transparent 60%),
+        radial-gradient(ellipse 52% 48% at 88% 36%, rgba(244, 168, 212, 0.22), transparent 60%);
 }
 
 #three-background {
@@ -143,82 +144,83 @@ canvas {
     pointer-events: none;
 }
 
-/* ---- Aurora light curtains: slow, soft, luminous ---- */
+/* ---- Dreamy nebula aurora ribbons: soft, misty, slow ---- */
 
 .aurora {
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
     mix-blend-mode: screen;
+    filter: blur(18px);
     will-change: transform, opacity;
 }
 
 .aurora-left {
-    left: -14vw;
-    top: -10vh;
-    width: 56vw;
-    height: 66vh;
+    left: -16vw;
+    top: -12vh;
+    width: 62vw;
+    height: 70vh;
     background: radial-gradient(
         ellipse at 42% 42%,
-        rgba(122, 192, 255, 0.5) 0%,
-        rgba(88, 132, 255, 0.2) 44%,
+        rgba(154, 186, 255, 0.36) 0%,
+        rgba(142, 118, 232, 0.18) 44%,
         transparent 72%
     );
-    animation: auroraDriftLeft 17s ease-in-out infinite alternate;
+    animation: auroraDriftLeft 20s ease-in-out infinite alternate;
 }
 
 .aurora-right {
-    right: -16vw;
-    top: 2vh;
-    width: 54vw;
-    height: 62vh;
+    right: -18vw;
+    top: 4vh;
+    width: 60vw;
+    height: 68vh;
     background: radial-gradient(
         ellipse at 58% 44%,
-        rgba(216, 156, 255, 0.48) 0%,
-        rgba(150, 104, 255, 0.18) 46%,
+        rgba(246, 172, 214, 0.38) 0%,
+        rgba(182, 122, 224, 0.18) 46%,
         transparent 72%
     );
-    animation: auroraDriftRight 21s ease-in-out infinite alternate;
+    animation: auroraDriftRight 24s ease-in-out infinite alternate;
 }
 
 .aurora-crown {
-    left: 20vw;
-    top: -24vh;
-    width: 60vw;
-    height: 48vh;
+    left: 18vw;
+    top: -26vh;
+    width: 64vw;
+    height: 54vh;
     background: radial-gradient(
         ellipse at 50% 62%,
-        rgba(255, 226, 176, 0.4) 0%,
-        rgba(255, 184, 116, 0.12) 46%,
-        transparent 72%
+        rgba(255, 224, 198, 0.34) 0%,
+        rgba(222, 172, 240, 0.14) 48%,
+        transparent 74%
     );
-    animation: auroraCrown 24s ease-in-out infinite alternate;
+    animation: auroraCrown 28s ease-in-out infinite alternate;
 }
 
-/* ---- Warm horizon glow along the bottom ---- */
+/* ---- Warm rosy-champagne horizon mist along the bottom ---- */
 
 .light-horizon {
     position: absolute;
     left: -10%;
     right: -10%;
     bottom: -20vh;
-    height: 48vh;
+    height: 52vh;
     z-index: 1;
 
     background: radial-gradient(
-        ellipse 60% 72% at 50% 80%,
-        rgba(255, 208, 132, 0.55) 0%,
-        rgba(255, 162, 92, 0.22) 42%,
-        transparent 72%
+        ellipse 66% 74% at 50% 82%,
+        rgba(255, 214, 174, 0.44) 0%,
+        rgba(232, 148, 186, 0.22) 44%,
+        transparent 74%
     );
 
     mix-blend-mode: screen;
     pointer-events: none;
 
-    animation: horizonBreath 10s ease-in-out infinite alternate;
+    animation: horizonBreath 12s ease-in-out infinite alternate;
 }
 
-/* ---- Drifting bokeh lights (soft out-of-focus lamps) ---- */
+/* ---- Drifting dreamy bokeh orbs (pearl, rose, lavender, champagne) ---- */
 
 .bokeh-layer {
     position: absolute;
@@ -232,56 +234,56 @@ canvas {
 
 .bokeh-near {
     background-image:
-        radial-gradient(circle 64px at 9% 22%, rgba(255, 214, 140, 0.5) 0%, rgba(255, 190, 110, 0.16) 46%, transparent 70%),
-        radial-gradient(circle 40px at 18% 68%, rgba(255, 236, 196, 0.44) 0%, rgba(255, 206, 140, 0.14) 46%, transparent 70%),
-        radial-gradient(circle 86px at 27% 12%, rgba(168, 200, 255, 0.4) 0%, rgba(120, 160, 255, 0.12) 46%, transparent 70%),
-        radial-gradient(circle 52px at 38% 84%, rgba(255, 196, 124, 0.46) 0%, rgba(255, 170, 96, 0.14) 46%, transparent 70%),
-        radial-gradient(circle 74px at 52% 8%, rgba(226, 186, 255, 0.38) 0%, rgba(180, 140, 255, 0.12) 46%, transparent 70%),
-        radial-gradient(circle 46px at 63% 78%, rgba(255, 232, 186, 0.42) 0%, rgba(255, 204, 136, 0.12) 46%, transparent 70%),
-        radial-gradient(circle 92px at 74% 20%, rgba(198, 160, 255, 0.42) 0%, rgba(150, 120, 255, 0.12) 46%, transparent 70%),
-        radial-gradient(circle 44px at 84% 62%, rgba(255, 220, 156, 0.44) 0%, rgba(255, 188, 116, 0.14) 46%, transparent 70%),
-        radial-gradient(circle 70px at 93% 30%, rgba(172, 208, 255, 0.4) 0%, rgba(124, 168, 255, 0.12) 46%, transparent 70%);
+        radial-gradient(circle 68px at 9% 22%, rgba(255, 218, 182, 0.34) 0%, rgba(246, 178, 198, 0.12) 48%, transparent 72%),
+        radial-gradient(circle 44px at 18% 68%, rgba(255, 232, 212, 0.32) 0%, rgba(240, 176, 206, 0.12) 48%, transparent 72%),
+        radial-gradient(circle 92px at 27% 12%, rgba(182, 200, 255, 0.3) 0%, rgba(154, 144, 240, 0.1) 48%, transparent 72%),
+        radial-gradient(circle 56px at 38% 84%, rgba(255, 200, 178, 0.32) 0%, rgba(232, 152, 186, 0.12) 48%, transparent 72%),
+        radial-gradient(circle 80px at 52% 8%, rgba(238, 194, 255, 0.3) 0%, rgba(190, 142, 238, 0.1) 48%, transparent 72%),
+        radial-gradient(circle 50px at 63% 78%, rgba(255, 224, 196, 0.32) 0%, rgba(238, 178, 192, 0.1) 48%, transparent 72%),
+        radial-gradient(circle 96px at 74% 20%, rgba(242, 182, 224, 0.32) 0%, rgba(184, 134, 228, 0.1) 48%, transparent 72%),
+        radial-gradient(circle 48px at 84% 62%, rgba(255, 214, 184, 0.32) 0%, rgba(238, 168, 192, 0.12) 48%, transparent 72%),
+        radial-gradient(circle 76px at 93% 30%, rgba(186, 208, 255, 0.28) 0%, rgba(164, 152, 242, 0.1) 48%, transparent 72%);
 
-    animation: bokehDrift 26s ease-in-out infinite alternate;
+    animation: bokehDrift 28s ease-in-out infinite alternate;
 }
 
 .bokeh-far {
-    opacity: 0.8;
+    opacity: 0.78;
 
     background-image:
-        radial-gradient(circle 26px at 5% 46%, rgba(255, 230, 180, 0.5) 0%, transparent 70%),
-        radial-gradient(circle 22px at 14% 12%, rgba(190, 214, 255, 0.5) 0%, transparent 70%),
-        radial-gradient(circle 30px at 23% 44%, rgba(232, 196, 255, 0.44) 0%, transparent 70%),
-        radial-gradient(circle 24px at 33% 26%, rgba(255, 220, 150, 0.48) 0%, transparent 70%),
-        radial-gradient(circle 28px at 44% 62%, rgba(180, 208, 255, 0.44) 0%, transparent 70%),
-        radial-gradient(circle 22px at 56% 34%, rgba(255, 226, 170, 0.5) 0%, transparent 70%),
-        radial-gradient(circle 32px at 67% 50%, rgba(224, 190, 255, 0.42) 0%, transparent 70%),
-        radial-gradient(circle 24px at 77% 70%, rgba(255, 214, 150, 0.46) 0%, transparent 70%),
-        radial-gradient(circle 28px at 88% 14%, rgba(184, 210, 255, 0.46) 0%, transparent 70%),
-        radial-gradient(circle 22px at 96% 52%, rgba(255, 230, 178, 0.48) 0%, transparent 70%);
+        radial-gradient(circle 28px at 5% 46%, rgba(255, 232, 206, 0.38) 0%, transparent 72%),
+        radial-gradient(circle 24px at 14% 12%, rgba(206, 218, 255, 0.38) 0%, transparent 72%),
+        radial-gradient(circle 34px at 23% 44%, rgba(246, 198, 238, 0.36) 0%, transparent 72%),
+        radial-gradient(circle 26px at 33% 26%, rgba(255, 220, 190, 0.36) 0%, transparent 72%),
+        radial-gradient(circle 32px at 44% 62%, rgba(200, 214, 255, 0.34) 0%, transparent 72%),
+        radial-gradient(circle 24px at 56% 34%, rgba(255, 228, 204, 0.38) 0%, transparent 72%),
+        radial-gradient(circle 36px at 67% 50%, rgba(242, 192, 234, 0.34) 0%, transparent 72%),
+        radial-gradient(circle 26px at 77% 70%, rgba(255, 214, 186, 0.36) 0%, transparent 72%),
+        radial-gradient(circle 32px at 88% 14%, rgba(202, 214, 255, 0.36) 0%, transparent 72%),
+        radial-gradient(circle 24px at 96% 52%, rgba(255, 226, 202, 0.38) 0%, transparent 72%);
 
-    animation: bokehDrift 34s ease-in-out -12s infinite alternate-reverse;
+    animation: bokehDrift 36s ease-in-out -12s infinite alternate-reverse;
 }
 
 .ambient-glow {
 
     position: absolute;
-    width: 68vw;
-    height: 68vw;
-    max-width: 880px;
-    max-height: 880px;
+    width: 72vw;
+    height: 72vw;
+    max-width: 960px;
+    max-height: 960px;
 
     left: 50%;
-    top: 70%;
+    top: 66%;
 
     z-index: 1;
 
     transform: translate(-50%, -50%);
     border-radius: 50%;
 
-    background: radial-gradient(circle, rgba(190, 130, 255, 0.3) 0%, rgba(110, 100, 230, 0.14) 38%, transparent 72%);
+    background: radial-gradient(circle, rgba(232, 152, 212, 0.24) 0%, rgba(138, 108, 218, 0.14) 40%, transparent 72%);
 
-    animation: ambientBreathing 9s ease-in-out infinite alternate;
+    animation: ambientBreathing 11s ease-in-out infinite alternate;
 }
 
 #stars-container,
@@ -297,27 +299,27 @@ canvas {
 #golden-particles { z-index: 4; }
 
 @keyframes auroraDriftLeft {
-    from { transform: translate3d(-3%, -2%, 0) scale(1); opacity: 0.72; }
-    to   { transform: translate3d(5%, 4%, 0) scale(1.12); opacity: 1; }
+    from { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.72; }
+    to   { transform: translate3d(5%, 5%, 0) scale(1.14); opacity: 1; }
 }
 
 @keyframes auroraDriftRight {
-    from { transform: translate3d(3%, 3%, 0) scale(1.06); opacity: 0.7; }
-    to   { transform: translate3d(-5%, -3%, 0) scale(1); opacity: 1; }
+    from { transform: translate3d(4%, 3%, 0) scale(1.06); opacity: 0.7; }
+    to   { transform: translate3d(-5%, -4%, 0) scale(1); opacity: 1; }
 }
 
 @keyframes auroraCrown {
-    from { transform: translate3d(-2%, 2%, 0) scale(0.96); opacity: 0.55; }
-    to   { transform: translate3d(3%, -2%, 0) scale(1.08); opacity: 0.95; }
+    from { transform: translate3d(-3%, 2%, 0) scale(0.96); opacity: 0.56; }
+    to   { transform: translate3d(4%, -2%, 0) scale(1.1); opacity: 0.96; }
 }
 
 @keyframes horizonBreath {
-    from { opacity: 0.7; transform: translateY(1.5%) scaleX(0.98); }
+    from { opacity: 0.72; transform: translateY(1.5%) scaleX(0.98); }
     to   { opacity: 1; transform: translateY(-1.5%) scaleX(1.04); }
 }
 
 @keyframes bokehDrift {
-    from { transform: translate3d(-1.6%, 1.4%, 0) scale(1); }
+    from { transform: translate3d(-1.8%, 1.6%, 0) scale(1); }
     to   { transform: translate3d(2%, -1.8%, 0) scale(1.05); }
 }
 
@@ -1159,79 +1161,189 @@ p {
 
 
 /* =========================================================
-   11. SCENE 7 - MEMORY GALLERY
+   11. SCENE 7 - REALISTIC CARD TABLE & FANNED KEEPSAKE DECK
    ========================================================= */
 
 #gallery-screen {
     text-align: center;
 
-    /* Give the card table as much width as possible for bigger cards */
-    padding-left: clamp(10px, 1.6vw, 30px);
-    padding-right: clamp(10px, 1.6vw, 30px);
+    /* Give the weathered wooden card table generous breathing room */
+    padding-left: clamp(10px, 2vw, 32px);
+    padding-right: clamp(10px, 2vw, 32px);
 }
 
 .gallery-content {
 
-    max-width: 1480px;
+    max-width: 1180px;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 
-    /* Shared card sizing for the box deck + played-card row (hero size) */
-    --card-w: clamp(220px, 17vw, 264px);
-    --card-h: calc(var(--card-w) * 1.27);
-    --deck-w: clamp(248px, 19vw, 296px);
-    --fan-step: 0.52;
-    --col-pad: clamp(16px, 1.8vw, 26px);
+    /* Vintage playing-card proportions (approx. 1 : 1.42) */
+    --card-w: clamp(148px, 13.8vw, 196px);
+    --card-h: calc(var(--card-w) * 1.42);
+    --deck-w: clamp(172px, 15.8vw, 218px);
+    --fan-spread: 1;
 }
 
-/* ---------- The card table: active box + played-card row ---------- */
+/* ---------- The weathered dark wooden table surface ---------- */
 
 .memory-gallery {
 
     position: relative;
 
     width: 100%;
-    min-height: 0;
+    max-width: 1120px;
+    min-height: calc(var(--card-h) + 92px);
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(14px, 2vw, 30px);
+    gap: clamp(18px, 3vw, 44px);
 
-    padding: 6px 2px 8px;
+    padding: clamp(32px, 4.2vh, 48px) clamp(20px, 3vw, 48px);
+    border-radius: 22px;
+    overflow: hidden;
+
+    /* Photorealistic weathered walnut/oak planks + moody warm overhead spotlight */
+    background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(255, 208, 146, 0.14) 0%, rgba(160, 96, 48, 0.06) 44%, transparent 74%),
+        radial-gradient(ellipse 96% 88% at 50% 50%, transparent 48%, rgba(10, 6, 4, 0.62) 100%),
+        linear-gradient(180deg, rgba(8, 5, 4, 0.56) 0%, rgba(12, 8, 5, 0.14) 18%, rgba(12, 8, 5, 0.18) 82%, rgba(8, 5, 4, 0.58) 100%),
+        url("../assets/images/wood-table.jpg") center / cover no-repeat,
+        linear-gradient(180deg, #1b120d 0%, #312116 50%, #1a110c 100%);
+
+    border: 1px solid rgba(255, 220, 168, 0.22);
+
+    /* Thick carved wood tabletop edge & soft shadow resting in the twilight */
+    box-shadow:
+        0 32px 72px rgba(8, 4, 18, 0.72),
+        0 12px 26px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(214, 148, 118, 0.14),
+        inset 0 1px 0 rgba(255, 226, 184, 0.22),
+        inset 0 -10px 28px rgba(0, 0, 0, 0.58),
+        inset 0 10px 26px rgba(0, 0, 0, 0.42);
 
     perspective: 1400px;
+    transition: box-shadow 0.7s ease, border-color 0.7s ease;
 }
 
-/* Deck: holds the single mystery box that is currently in play */
+/* Top rim dramatic table light sheen */
+.memory-gallery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 52% 28% at 50% 0%, rgba(255, 214, 152, 0.2) 0%, transparent 75%),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0 46px,
+            rgba(0, 0, 0, 0.12) 46px 47.5px
+        );
+    mix-blend-mode: soft-light;
+}
+
+.memory-gallery.is-complete {
+    border-color: rgba(255, 228, 178, 0.42);
+    gap: 0;
+    box-shadow:
+        0 36px 84px rgba(8, 4, 18, 0.76),
+        0 14px 30px rgba(0, 0, 0, 0.6),
+        0 0 74px rgba(255, 200, 128, 0.24),
+        inset 0 1px 0 rgba(255, 232, 186, 0.34),
+        inset 0 -12px 30px rgba(0, 0, 0, 0.52);
+}
+
+/* Floating warm golden dust motes drifting softly over the lit wood table */
+.table-dust-motes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle 1.6px at 14% 28%, rgba(255, 230, 178, 0.72), transparent),
+        radial-gradient(circle 1.2px at 26% 70%, rgba(255, 220, 160, 0.6), transparent),
+        radial-gradient(circle 1.8px at 42% 18%, rgba(255, 238, 198, 0.68), transparent),
+        radial-gradient(circle 1.3px at 58% 22%, rgba(255, 226, 172, 0.62), transparent),
+        radial-gradient(circle 1.5px at 73% 62%, rgba(255, 234, 186, 0.65), transparent),
+        radial-gradient(circle 1.1px at 84% 34%, rgba(255, 218, 158, 0.58), transparent),
+        radial-gradient(circle 1.4px at 51% 78%, rgba(255, 232, 180, 0.56), transparent),
+        radial-gradient(circle 1.0px at 36% 48%, rgba(255, 240, 206, 0.64), transparent);
+    animation: tableMotesFloat 12s ease-in-out infinite alternate;
+    opacity: 0.78;
+}
+
+@keyframes tableMotesFloat {
+    from { transform: translate3d(-6px, 6px, 0); opacity: 0.5; }
+    to   { transform: translate3d(8px, -10px, 0); opacity: 0.92; }
+}
+
+/* ---------- Active card deck sitting on the left side of the wood table ---------- */
 
 .memory-deck {
 
     --card-w: var(--deck-w);
-    --card-h: calc(var(--card-w) * 1.27);
+    --card-h: calc(var(--card-w) * 1.42);
 
     position: relative;
+    z-index: 5;
     flex: 0 0 auto;
 
     width: var(--card-w);
     height: var(--card-h);
 
     perspective: 1100px;
+
+    transition:
+        width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        transform 0.55s ease;
+}
+
+/* Once all 6 cards are dealt, the empty deck smoothly clears so the fanned
+   hand takes center stage on the weathered wooden table. */
+.memory-gallery.is-complete .memory-deck {
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateX(-28px) scale(0.86);
+    pointer-events: none;
 }
 
 .memory-deck.is-bobbing {
-    animation: deckBob 3.6s ease-in-out infinite alternate;
+    animation: deckBob 3.8s ease-in-out infinite alternate;
 }
 
 @keyframes deckBob {
-    from { transform: translateY(-3px) rotate(-0.6deg); }
-    to   { transform: translateY(4px) rotate(0.7deg); }
+    from { transform: translateY(-2px) rotate(-1.2deg); }
+    to   { transform: translateY(3px) rotate(0.9deg); }
 }
 
-/* The mystery box — a 3D flip card (front = sealed box, back = photo) */
+/* Soft stacked-deck shadow peeking under the active card */
+.memory-deck::before {
+    content: "";
+    position: absolute;
+    inset: 3px -3px -5px 3px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, #d7c7aa, #a9916d);
+    box-shadow:
+        -3px 5px 10px rgba(0, 0, 0, 0.58),
+        0 18px 34px rgba(0, 0, 0, 0.62);
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.memory-gallery.is-complete .memory-deck::before {
+    opacity: 0;
+}
+
+/* The flip card (front = ornate vintage card back, back = photo keepsake front) */
 
 .memory-box {
 
@@ -1243,7 +1355,7 @@ p {
 
     padding: 0;
     border: none;
-    border-radius: 16px;
+    border-radius: 10px;
     background: transparent;
 
     color: inherit;
@@ -1257,11 +1369,11 @@ p {
     outline: none;
 
     opacity: 0;
-    transform: translateY(34px) scale(0.62) rotate(-9deg);
+    transform: translateY(28px) scale(0.72) rotate(-7deg);
 
     transition:
         opacity 0.45s ease,
-        transform 0.62s cubic-bezier(0.2, 1.45, 0.36, 1);
+        transform 0.62s cubic-bezier(0.2, 1.4, 0.36, 1);
 }
 
 .memory-box.is-in {
@@ -1269,10 +1381,8 @@ p {
     transform: translateY(0) scale(1) rotate(0deg);
 }
 
-/* While flying to the played row gallery.js sets inline transform +
-   this class supplies the travel easing. */
 .memory-box.is-collecting {
-    z-index: 6;
+    z-index: 12;
     pointer-events: none;
 
     transition:
@@ -1283,7 +1393,7 @@ p {
 .memory-box:focus-visible {
     outline: 2px solid var(--gold-light);
     outline-offset: 6px;
-    border-radius: 18px;
+    border-radius: 12px;
 }
 
 .memory-box-inner {
@@ -1313,59 +1423,77 @@ p {
     align-items: center;
     justify-content: center;
 
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
 
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 
+    /* Realistic thick cardstock drop shadow onto dark wood */
     box-shadow:
-        0 20px 40px rgba(8, 10, 62, 0.42),
-        0 0 26px rgba(150, 160, 255, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 2px 5px rgba(0, 0, 0, 0.7),
+        0 18px 34px rgba(0, 0, 0, 0.62),
+        0 30px 54px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 250, 236, 0.62);
 }
 
-/* ---- Front: the sealed gift box ---- */
+/* ---- Vintage ornate playing-card back (sealed deck face) ---- */
 
 .memory-box-front {
-
+    /* Warm ivory cotton border framing a deep burgundy & antique gold damask back */
+    padding: 8px;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 232, 176, 0.34) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 118%, rgba(255, 168, 96, 0.34) 0%, transparent 58%),
-        linear-gradient(148deg, #3a63f0 0%, #6a45d8 52%, #9a4bc8 100%);
-
-    border: 1.5px solid rgba(255, 230, 176, 0.72);
-    color: #fff7e0;
+        radial-gradient(ellipse at 50% 42%, rgba(255, 248, 228, 0.96), rgba(226, 208, 174, 0.98));
+    border: 1px solid rgba(118, 86, 48, 0.45);
+    color: #f6e7c4;
 }
 
-/* Gold ribbon cross */
+/* Textured ornate deep-wine & antique-gold inner print */
 .memory-box-front::before {
-
     content: "";
     position: absolute;
-    inset: 0;
-
+    inset: 8px;
+    border-radius: 6px;
     background:
-        linear-gradient(90deg, transparent 0 44%, rgba(255, 224, 156, 0.9) 44% 56%, transparent 56% 100%),
-        linear-gradient(0deg, transparent 0 44%, rgba(255, 224, 156, 0.9) 44% 56%, transparent 56% 100%);
-
-    opacity: 0.92;
+        radial-gradient(ellipse at 50% 34%, rgba(224, 172, 92, 0.24) 0%, transparent 56%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(214, 170, 96, 0.14) 0 1px,
+            transparent 1px 9px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(214, 170, 96, 0.14) 0 1px,
+            transparent 1px 9px
+        ),
+        linear-gradient(158deg, #3b1720 0%, #5c1e26 48%, #2e1118 100%);
+    border: 1.5px solid rgba(214, 170, 96, 0.78);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
     pointer-events: none;
 }
 
-/* Glassy sheen */
+/* Subtle warm cardstock paper sheen */
 .memory-box-front::after {
-
     content: "";
     position: absolute;
     inset: 0;
-
     background:
-        linear-gradient(120deg, rgba(255, 255, 255, 0.3) 0%, transparent 34%, transparent 70%, rgba(255, 255, 255, 0.1) 100%);
-
+        linear-gradient(122deg, rgba(255, 250, 232, 0.26) 0%, transparent 32%, transparent 68%, rgba(0, 0, 0, 0.1) 100%);
     pointer-events: none;
 }
 
+/* Fine secondary inner gilded border */
+.card-back-frame {
+    position: absolute;
+    inset: 13px;
+    border-radius: 4px;
+    border: 1px solid rgba(232, 194, 122, 0.52);
+    box-shadow: inset 0 0 0 3px rgba(62, 22, 28, 0.55), inset 0 0 0 4px rgba(214, 170, 96, 0.32);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Embossed ruby & antique-gold wax heart seal */
 .memory-box-seal {
 
     position: relative;
@@ -1375,21 +1503,26 @@ p {
     align-items: center;
     justify-content: center;
 
-    width: 42%;
+    width: 40%;
     aspect-ratio: 1;
 
     border-radius: 50%;
 
-    background: radial-gradient(circle at 35% 30%, #fff3cc, #ffd071 45%, #d8902e 100%);
-    color: #7a3a24;
+    background:
+        radial-gradient(circle at 34% 28%, #ffe4a8 0%, #d49642 36%, #8d302b 72%, #5a1816 100%);
+    color: #fff2cf;
 
-    font-size: calc(var(--card-w) * 0.19);
+    font-size: calc(var(--card-w) * 0.2);
     line-height: 1;
+    text-shadow: 0 2px 6px rgba(42, 10, 8, 0.65);
+
+    border: 1.5px solid rgba(248, 218, 154, 0.72);
 
     box-shadow:
-        0 4px 12px rgba(40, 16, 70, 0.45),
-        0 0 16px rgba(255, 220, 150, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        0 6px 14px rgba(0, 0, 0, 0.52),
+        0 0 22px rgba(226, 166, 86, 0.42),
+        inset 0 2px 4px rgba(255, 240, 200, 0.55),
+        inset 0 -3px 6px rgba(42, 10, 8, 0.6);
 }
 
 .memory-box-number {
@@ -1397,16 +1530,16 @@ p {
     position: relative;
     z-index: 2;
 
-    margin-top: 10px;
+    margin-top: 12px;
 
-    font-family: var(--font-body);
-    font-size: calc(var(--card-w) * 0.074);
-    font-weight: 700;
-    letter-spacing: 0.2em;
+    font-family: var(--font-heading);
+    font-size: calc(var(--card-w) * 0.068);
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
 
-    color: #fff7e0;
-    text-shadow: 0 1px 8px rgba(30, 16, 90, 0.65);
+    color: #f6e1b2;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
 .memory-box-tap {
@@ -1415,51 +1548,127 @@ p {
     z-index: 2;
     left: 0;
     right: 0;
-    bottom: 9%;
+    bottom: 11%;
 
     font-family: var(--font-body);
-    font-size: calc(var(--card-w) * 0.066);
+    font-size: calc(var(--card-w) * 0.056);
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
 
-    color: #ffe6b4;
-    text-shadow: 0 1px 8px rgba(30, 16, 90, 0.65);
+    color: rgba(255, 232, 182, 0.92);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
-/* ---- Back: the revealed Polaroid memory ---- */
+/* ---- Vintage cotton-linen ivory playing-card face (both flipped box & collected cards) ---- */
+
+.memory-box-back,
+.collected-card {
+    background:
+        /* Fine cotton-linen card weave */
+        repeating-linear-gradient(0deg, rgba(120, 96, 64, 0.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(120, 96, 64, 0.03) 0 1px, transparent 1px 3px),
+        /* Warm aged-edge parchment vignette */
+        radial-gradient(ellipse 92% 92% at 50% 46%, #f8f1e1 0%, #f0e4ca 62%, #dfd0b0 100%);
+
+    border: 1px solid rgba(132, 102, 62, 0.48);
+    border-radius: 10px;
+    color: #362519;
+}
 
 .memory-box-back {
-
     transform: rotateY(180deg);
-
     justify-content: flex-start;
     align-items: stretch;
-
-    padding: 7px 7px 10px;
-
-    background: #fffdf7;
-    border-radius: 14px;
-    color: #3d3450;
+    padding: calc(var(--card-w) * 0.13) calc(var(--card-w) * 0.075) calc(var(--card-w) * 0.1);
 }
 
+/* Ornate bronze/gold filigree inner playing-card frame */
+.card-filigree {
+    position: absolute;
+    inset: 5px;
+    border-radius: 6px;
+    border: 1px solid rgba(154, 114, 58, 0.52);
+    box-shadow:
+        inset 0 0 0 2px rgba(248, 241, 225, 0.65),
+        inset 0 0 0 3px rgba(154, 114, 58, 0.28);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.is-hero-card .card-filigree {
+    border-color: rgba(158, 48, 44, 0.62);
+    box-shadow:
+        inset 0 0 0 2px rgba(248, 241, 225, 0.7),
+        inset 0 0 0 3.2px rgba(176, 130, 62, 0.55);
+}
+
+/* Vintage playing-card corner index pips (I♥, II♥, III♥, IV♥, V♥, A♥) */
+.card-corner {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.92;
+    font-family: var(--font-heading);
+    color: #96282a;
+    pointer-events: none;
+    text-shadow: 0 1px 0 rgba(255, 252, 244, 0.7);
+}
+
+.card-corner-tl {
+    top: 8px;
+    left: 8px;
+}
+
+.card-corner-br {
+    bottom: 8px;
+    right: 8px;
+    transform: rotate(180deg);
+}
+
+.card-rank {
+    font-size: calc(var(--card-w) * 0.088);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.card-suit {
+    font-size: calc(var(--card-w) * 0.068);
+    margin-top: 1px;
+    color: #a82e2e;
+}
+
+.is-hero-card .card-rank {
+    font-size: calc(var(--card-w) * 0.105);
+    color: #8b1e22;
+}
+
+/* Recessed portrait photo window inside the vintage card */
 .memory-photo-frame {
 
     position: relative;
+    z-index: 2;
 
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 4.25;
 
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: 4px;
+    border: 1px solid rgba(132, 96, 52, 0.52);
 
-    background: linear-gradient(140deg, #2a3c98, #6c3bb0 55%, #c98a4a);
+    background: linear-gradient(145deg, #3c2224, #63343a 55%, #9c6e44);
+
+    box-shadow:
+        inset 0 2px 6px rgba(24, 12, 6, 0.42),
+        0 1px 0 rgba(255, 252, 240, 0.8);
 }
 
 .memory-photo-frame::after {
 
-    content: "♡";
+    content: "♥";
 
     position: absolute;
     inset: 0;
@@ -1469,7 +1678,7 @@ p {
     justify-content: center;
 
     font-size: calc(var(--card-w) * 0.28);
-    color: rgba(255, 240, 200, 0.85);
+    color: rgba(255, 232, 186, 0.85);
 
     opacity: 0;
     pointer-events: none;
@@ -1488,22 +1697,35 @@ p {
     width: 100%;
     height: 100%;
 
-    aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: center 22%;
+
+    /* Gentle warm vintage print finish that brightens fully on hover */
+    filter: contrast(1.04) saturate(1.02) sepia(0.05);
+    transition: filter 0.35s ease, transform 0.35s ease;
 
     pointer-events: none;
 }
 
+.collected-card:hover .memory-photo-frame img,
+.collected-card:focus-visible .memory-photo-frame img {
+    filter: contrast(1.02) saturate(1.06) sepia(0);
+    transform: scale(1.03);
+}
+
 .memory-caption {
 
+    position: relative;
+    z-index: 2;
+
     display: block;
-    margin-top: 8px;
+    margin-top: calc(var(--card-w) * 0.048);
 
     font-family: var(--font-script);
-    font-size: clamp(18px, 1.48vw, 24px);
-    line-height: 1.12;
+    font-size: calc(var(--card-w) * 0.108);
+    line-height: 1.08;
 
-    color: #513c5c;
+    color: #3f2419;
 
     white-space: nowrap;
     overflow: hidden;
@@ -1512,64 +1734,46 @@ p {
 
 .memory-date {
 
+    position: relative;
+    z-index: 2;
+
     display: block;
     margin-top: 2px;
 
     font-family: var(--font-body);
-    font-size: clamp(7.5px, 0.7vw, 9px);
+    font-size: calc(var(--card-w) * 0.04);
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 
-    color: #8f7a99;
+    color: #7c5c3e;
 
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* ---------- Played-card row: cards collect here like a hand on the table ---------- */
+/* ---------- Played-card spread: cards fan radially across the wood table ---------- */
 
 .memory-collection {
 
     position: relative;
-    flex: 0 0 auto;
+    z-index: 4;
+    flex: 1 1 auto;
 
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    width: 100%;
+    max-width: calc(var(--card-w) * 3.7);
+    height: calc(var(--card-h) + 74px);
 
-    width: calc(var(--card-w) * (1 + 5 * var(--fan-step)) + var(--col-pad) * 2 + 6px);
-    max-width: 100%;
-    height: calc(var(--card-h) + 26px);
+    /* Subtle spotlight pool on the wood beneath the fanned hand */
+    background: radial-gradient(
+        ellipse 62% 50% at 50% 62%,
+        rgba(255, 206, 138, 0.14) 0%,
+        transparent 74%
+    );
+    border-radius: 50%;
 
-    padding: 12px var(--col-pad);
-
-    border-radius: 30px;
-
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 228, 170, 0.18) 0%, transparent 60%),
-        linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(20, 30, 120, 0.32) 55%, rgba(78, 40, 156, 0.34) 100%);
-    border: 1px solid rgba(255, 228, 172, 0.34);
-
-    box-shadow:
-        inset 0 2px 16px rgba(8, 10, 60, 0.35),
-        inset 0 -22px 36px rgba(255, 176, 92, 0.08),
-        0 18px 40px rgba(8, 10, 62, 0.3),
-        0 0 30px rgba(140, 160, 255, 0.16);
-
-    transition: box-shadow 0.6s ease, border-color 0.6s ease;
-}
-
-.memory-collection.is-complete {
-
-    border-color: rgba(255, 236, 186, 0.72);
-
-    box-shadow:
-        inset 0 2px 16px rgba(8, 10, 60, 0.32),
-        inset 0 -22px 36px rgba(255, 176, 92, 0.14),
-        0 18px 44px rgba(8, 10, 62, 0.32),
-        0 0 48px rgba(255, 206, 126, 0.44);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.65s ease;
 }
 
 .memory-hint {
@@ -1583,40 +1787,44 @@ p {
 
     padding: 0 18px;
 
-    font-family: var(--font-body);
-    font-size: clamp(10px, 0.95vw, 12px);
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(13px, 1.15vw, 16px);
+    letter-spacing: 0.06em;
     line-height: 1.7;
-    text-transform: uppercase;
 
-    color: rgba(255, 244, 220, 0.85);
-    text-shadow: 0 1px 10px rgba(9, 14, 74, 0.45);
+    color: rgba(255, 232, 192, 0.78);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
 
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.45s ease;
 }
 
 .memory-collection.has-cards .memory-hint {
     opacity: 0;
 }
 
+/* Each dealt card rests absolutely around the table center at its exact
+   radial fan angle and offset — just like a fanned deck on rustic wood. */
 .collected-card {
 
-    position: relative;
-    display: block;
-    flex: 0 0 auto;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: var(--z, 1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
 
     width: var(--card-w);
     height: var(--card-h);
+    margin-left: calc(var(--card-w) * -0.5);
+    margin-top: calc(var(--card-h) * -0.5);
 
-    padding: 7px 7px 10px;
+    padding: calc(var(--card-w) * 0.13) calc(var(--card-w) * 0.075) calc(var(--card-w) * 0.1);
 
-    border: none;
-    border-radius: 6px;
-    background: #fffdf7;
-
-    color: #3d3450;
     text-align: center;
     font: inherit;
 
@@ -1625,24 +1833,34 @@ p {
 
     cursor: pointer;
 
-    transform: translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
-    transform-origin: 50% 86%;
+    transform:
+        translate(calc(var(--fan-x, 0) * var(--card-w) * var(--fan-spread, 1)), var(--fan-y, 0px))
+        rotate(var(--rot, 0deg))
+        scale(var(--scale, 1));
+    transform-origin: 50% 82%;
 
+    /* Realistic stacked cardstock AO + cast shadow onto wood/cards below */
     box-shadow:
-        0 16px 30px rgba(8, 10, 62, 0.42),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-        0 0 22px rgba(255, 224, 160, 0.2);
+        0 2px 5px rgba(0, 0, 0, 0.72),
+        0 14px 28px rgba(0, 0, 0, 0.6),
+        0 26px 46px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 252, 244, 0.75);
 
     transition:
-        transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1),
-        box-shadow 0.32s ease;
+        transform 0.36s cubic-bezier(0.2, 0.9, 0.3, 1),
+        box-shadow 0.36s ease;
 }
 
-.collected-card:not(:first-of-type) {
-    margin-left: calc(var(--card-w) * (var(--fan-step) - 1));
+.collected-card.is-hero-card {
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.78),
+        0 20px 38px rgba(0, 0, 0, 0.66),
+        0 32px 60px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(255, 210, 138, 0.24),
+        inset 0 1px 0 rgba(255, 252, 244, 0.85);
 }
 
-/* Placeholder slot while the flipped box is still flying towards it */
+/* Placeholder slot while the flipped card is still gliding across the wood */
 .collected-card.is-waiting {
     opacity: 0;
     animation: none;
@@ -1651,34 +1869,44 @@ p {
 }
 
 .collected-card.is-landing {
-    animation: cardLand 0.52s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    animation: cardLand 0.56s cubic-bezier(0.2, 1.25, 0.38, 1) both;
 }
 
 @keyframes cardLand {
     0% {
         opacity: 0;
-        transform: translateY(-46px) rotate(calc(var(--rot, 0deg) * 2.2)) scale(1.16);
+        transform:
+            translate(calc(var(--fan-x, 0) * var(--card-w) * var(--fan-spread, 1)), calc(var(--fan-y, 0px) - 38px))
+            rotate(calc(var(--rot, 0deg) * 1.4))
+            scale(calc(var(--scale, 1) * 1.14));
     }
-    60% {
+    55% {
         opacity: 1;
     }
     100% {
         opacity: 1;
-        transform: translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(1);
+        transform:
+            translate(calc(var(--fan-x, 0) * var(--card-w) * var(--fan-spread, 1)), var(--fan-y, 0px))
+            rotate(var(--rot, 0deg))
+            scale(var(--scale, 1));
     }
 }
 
 .collected-card:hover,
 .collected-card:focus-visible {
 
-    z-index: 9;
+    z-index: 20;
 
-    transform: translateY(calc(var(--dy, 0px) - 10px)) rotate(0deg) scale(1.06);
+    transform:
+        translate(calc(var(--fan-x, 0) * var(--card-w) * var(--fan-spread, 1)), calc(var(--fan-y, 0px) - 20px))
+        rotate(calc(var(--rot, 0deg) * 0.25))
+        scale(calc(var(--scale, 1) * 1.1));
 
     box-shadow:
-        0 26px 44px rgba(8, 10, 62, 0.48),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-        0 0 30px rgba(255, 224, 160, 0.5);
+        0 4px 10px rgba(0, 0, 0, 0.78),
+        0 28px 54px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(255, 224, 160, 0.45),
+        inset 0 1px 0 rgba(255, 255, 250, 0.9);
 }
 
 .collected-card:focus-visible {
@@ -1689,7 +1917,7 @@ p {
 .gallery-caption {
     font-size: 12px;
     color: var(--white-muted);
-    text-shadow: 0 1px 10px rgba(9, 14, 74, 0.4);
+    text-shadow: 0 1px 12px rgba(12, 8, 32, 0.65);
 }
 
 
@@ -2240,9 +2468,9 @@ p {
 
     /* Luminous royal-blue glass instead of a black veil */
     background:
-        radial-gradient(ellipse at 50% 38%, rgba(62, 84, 224, 0.86) 0%, rgba(34, 30, 132, 0.93) 62%, rgba(40, 24, 118, 0.95) 100%);
-    backdrop-filter: blur(18px) saturate(1.15);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+        radial-gradient(ellipse at 50% 38%, rgba(86, 52, 128, 0.88) 0%, rgba(30, 18, 56, 0.94) 62%, rgba(18, 11, 36, 0.97) 100%);
+    backdrop-filter: blur(20px) saturate(1.18);
+    -webkit-backdrop-filter: blur(20px) saturate(1.18);
 
     opacity: 0;
     visibility: hidden;
@@ -2297,13 +2525,15 @@ p {
 
     object-fit: contain;
 
-    border: 9px solid #fffdf7;
-    border-radius: 2px;
-    background: linear-gradient(140deg, #2a3c98, #6c3bb0 55%, #c98a4a);
+    border: 10px solid #f5ecd7;
+    border-radius: 6px;
+    outline: 1px solid rgba(176, 134, 72, 0.65);
+    outline-offset: -5px;
+    background: linear-gradient(145deg, #3c2224, #63343a 55%, #9c6e44);
 
     box-shadow:
-        0 24px 80px rgba(0, 0, 0, 0.55),
-        0 0 40px rgba(255, 214, 140, 0.12);
+        0 26px 84px rgba(0, 0, 0, 0.68),
+        0 0 46px rgba(255, 214, 152, 0.18);
 }
 
 /* Graceful placeholder while a memory photo has not been added yet */

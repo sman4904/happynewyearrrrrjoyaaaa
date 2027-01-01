@@ -22,49 +22,61 @@
 
     const CONFIG = {
         gallerySelector: "#memory-gallery",
-        hintText: "Tap a box for a little compliment",
+        hintText: "Tap a card to deal it onto the table",
 
         // Replace these files with your own photos (keep the paths).
         memories: [
             {
                 image: "assets/images/memory-6.jpg",
                 caption: "Pretty in lavender",
-                date: "That flower & smile"
+                date: "That flower & smile",
+                rank: "I",
+                suit: "♥"
             },
             {
                 image: "assets/images/memory-5.jpg",
                 caption: "Pure sunshine energy",
-                date: "Love that side braid"
+                date: "Love that side braid",
+                rank: "II",
+                suit: "♥"
             },
             {
                 image: "assets/images/memory-4.jpg",
                 caption: "That hair-up look",
-                date: "Bow earrings & smirk"
+                date: "Bow earrings & smirk",
+                rank: "III",
+                suit: "♥"
             },
             {
                 image: "assets/images/memory-3.jpg",
                 caption: "White & gold dream",
-                date: "So soft & graceful"
+                date: "So soft & graceful",
+                rank: "IV",
+                suit: "♥"
             },
             {
                 image: "assets/images/memory-1.jpg",
                 caption: "Pretty in pink",
-                date: "Jhumkas & tiny bindi"
+                date: "Jhumkas & tiny bindi",
+                rank: "V",
+                suit: "♥"
             },
             {
                 image: "assets/images/memory-2.jpg",
                 caption: "Outshining the night",
-                date: "Prettiest eyes ever"
+                date: "Prettiest eyes ever",
+                rank: "A",
+                suit: "♥"
             }
         ],
 
         timings: {
-            appearDelay: 180,   // first box pops onto the table
-            enterDelay: 50,     // hidden box → visible box
+            appearDelay: 180,   // first card pops onto the deck
+            enterDelay: 50,     // hidden card → visible card
             flip: 720,          // matches .memory-box-inner transition
-            flight: 500,        // box flies to its slot in the row
-            landGap: 430,       // after a card lands, before the next box
-            completeHold: 420   // after the last card lands → complete
+            flight: 500,        // card glides to its fanned spot on the table
+            landGap: 410,       // after a card lands, before the next card
+            completeHold: 440   // after the last card lands → center hero fan
         }
     };
 
@@ -107,9 +119,16 @@
 
     const TOTAL = CONFIG.memories.length;
 
-    /* Fan angles / lift for the played cards in the row */
-    const FAN_ROT = [-3.5, 2.4, -1.8, 3.2, -2.2, 1.4];
-    const FAN_DY = [4, -3, 5, -2, 4, -3];
+    /* Symmetrical radial fan on the wooden table — outer cards arc left/right
+       while the final Ace showstopper card rests on top in the center. */
+    const FAN_LAYOUT = [
+        { x: -1.16, y: 24,  rot: -26,  scale: 0.92, z: 1 },
+        { x: -0.76, y: 9,   rot: -16,  scale: 0.94, z: 2 },
+        { x: -0.37, y: 1,   rot: -6.5, scale: 0.97, z: 3 },
+        { x:  0.37, y: 1,   rot:  6.5, scale: 0.97, z: 4 },
+        { x:  0.76, y: 9,   rot:  16,  scale: 0.94, z: 5 },
+        { x:  0.00, y: -10, rot: -1.2, scale: 1.06, z: 7 }
+    ];
 
     let initialized = false;
     let deckEl = null;
@@ -190,7 +209,35 @@
         return { caption, date };
     }
 
-    /* The single sealed box currently on the table */
+    function buildCornerIndex(memory, positionClass) {
+        const corner = document.createElement("span");
+        corner.className = `card-corner ${positionClass}`;
+        corner.setAttribute("aria-hidden", "true");
+
+        const rank = document.createElement("span");
+        rank.className = "card-rank";
+        rank.textContent = memory.rank || "";
+
+        const suit = document.createElement("span");
+        suit.className = "card-suit";
+        suit.textContent = memory.suit || "♥";
+
+        corner.append(rank, suit);
+        return corner;
+    }
+
+    function buildCardOrnament(memory) {
+        const filigree = document.createElement("span");
+        filigree.className = "card-filigree";
+        filigree.setAttribute("aria-hidden", "true");
+        return [
+            filigree,
+            buildCornerIndex(memory, "card-corner-tl"),
+            buildCornerIndex(memory, "card-corner-br")
+        ];
+    }
+
+    /* The single sealed keepsake card currently on the deck */
     function createBox(index) {
         const memory = CONFIG.memories[index];
 
@@ -200,33 +247,47 @@
         box.dataset.memoryIndex = String(index);
         box.setAttribute(
             "aria-label",
-            "Open mystery box"
+            "Open keepsake card"
         );
 
         const inner = document.createElement("span");
         inner.className = "memory-box-inner";
 
-        /* Front face — sealed gift box */
+        /* Front face — ornate vintage playing-card back */
         const front = document.createElement("span");
         front.className = "memory-box-face memory-box-front";
+
+        const frontFrame = document.createElement("span");
+        frontFrame.className = "card-back-frame";
+        frontFrame.setAttribute("aria-hidden", "true");
 
         const seal = document.createElement("span");
         seal.className = "memory-box-seal";
         seal.setAttribute("aria-hidden", "true");
         seal.textContent = "♥";
 
+        const rankTag = document.createElement("span");
+        rankTag.className = "memory-box-number";
+        rankTag.textContent = `${memory.rank || index + 1} of 6`;
+
         const tap = document.createElement("span");
         tap.className = "memory-box-tap";
-        tap.textContent = "Tap to open";
+        tap.textContent = "Tap to flip";
 
-        front.append(seal, tap);
+        front.append(frontFrame, seal, rankTag, tap);
 
-        /* Back face — revealed Polaroid */
+        /* Back face — revealed vintage keepsake card */
         const back = document.createElement("span");
         back.className = "memory-box-face memory-box-back";
+        if (memory.rank === "A") back.classList.add("is-hero-card");
 
         const { caption, date } = buildCaption(memory);
-        back.append(buildPhotoFrame(memory), caption, date);
+        back.append(
+            ...buildCardOrnament(memory),
+            buildPhotoFrame(memory),
+            caption,
+            date
+        );
 
         inner.append(front, back);
         box.appendChild(inner);
@@ -236,24 +297,34 @@
         return box;
     }
 
-    /* A played card that lives in the collection row */
+    /* A played card fanned realistically on the wooden table */
     function createCollectedCard(index) {
         const memory = CONFIG.memories[index];
+        const pose = FAN_LAYOUT[index % FAN_LAYOUT.length];
 
         const card = document.createElement("button");
         card.type = "button";
         card.className = "collected-card";
+        if (memory.rank === "A") card.classList.add("is-hero-card");
         card.dataset.memoryIndex = String(index);
         card.setAttribute(
             "aria-label",
-            `View memory ${index + 1}: ${memory.caption}`
+            `View card ${index + 1}: ${memory.caption}`
         );
 
-        card.style.setProperty("--rot", `${FAN_ROT[index % FAN_ROT.length]}deg`);
-        card.style.setProperty("--dy", `${FAN_DY[index % FAN_DY.length]}px`);
+        card.style.setProperty("--fan-x", String(pose.x));
+        card.style.setProperty("--fan-y", `${pose.y}px`);
+        card.style.setProperty("--rot", `${pose.rot}deg`);
+        card.style.setProperty("--scale", String(pose.scale));
+        card.style.setProperty("--z", String(pose.z));
 
         const { caption, date } = buildCaption(memory);
-        card.append(buildPhotoFrame(memory), caption, date);
+        card.append(
+            ...buildCardOrnament(memory),
+            buildPhotoFrame(memory),
+            caption,
+            date
+        );
 
         card.addEventListener("click", () => {
             sound("click");
@@ -270,6 +341,10 @@
     function buildGallery() {
         gallery.textContent = "";
 
+        const tableMotes = document.createElement("span");
+        tableMotes.className = "table-dust-motes";
+        tableMotes.setAttribute("aria-hidden", "true");
+
         deckEl = document.createElement("div");
         deckEl.className = "memory-deck";
 
@@ -281,10 +356,10 @@
         hintEl.textContent = CONFIG.hintText;
 
         collectionEl.appendChild(hintEl);
-        gallery.append(deckEl, collectionEl);
+        gallery.append(tableMotes, deckEl, collectionEl);
 
         console.log(
-            `[Gallery] Card table ready for ${TOTAL} memories.`
+            `[Gallery] Rustic card table ready for ${TOTAL} cards.`
         );
     }
 
@@ -370,13 +445,15 @@
 
         const boxRect = box.getBoundingClientRect();
         const colRect = collectionEl.getBoundingClientRect();
-        const targetW = card.offsetWidth || boxRect.width;
-        const targetCx =
-            colRect.left + collectionEl.clientLeft +
-            card.offsetLeft + card.offsetWidth / 2;
-        const targetCy =
-            colRect.top + collectionEl.clientTop +
-            card.offsetTop + card.offsetHeight / 2;
+        const cardRect = card.getBoundingClientRect();
+        const pose = FAN_LAYOUT[index % FAN_LAYOUT.length];
+        const targetW = (card.offsetWidth || boxRect.width) * pose.scale;
+        const targetCx = cardRect.width
+            ? cardRect.left + cardRect.width / 2
+            : colRect.left + colRect.width / 2;
+        const targetCy = cardRect.height
+            ? cardRect.top + cardRect.height / 2
+            : colRect.top + colRect.height / 2;
 
         const dx = targetCx - (boxRect.left + boxRect.width / 2);
         const dy = targetCy - (boxRect.top + boxRect.height / 2);
@@ -386,7 +463,7 @@
         void box.offsetWidth;
         box.style.transform =
             `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) ` +
-            `rotate(5deg) scale(${scale.toFixed(3)})`;
+            `rotate(${pose.rot}deg) scale(${scale.toFixed(3)})`;
 
         addTimer(() => landCard(card, index), CONFIG.timings.flight);
     }
@@ -417,6 +494,7 @@
         state.mode = "complete";
         state.completed = true;
 
+        gallery.classList.add("is-complete");
         collectionEl.classList.add("is-complete");
 
         sound("galleryComplete");
@@ -651,6 +729,8 @@
         state.collected = [];
         state.completed = false;
 
+        gallery.classList.remove("is-complete");
+
         if (deckEl) {
             deckEl.textContent = "";
             deckEl.classList.remove("is-bobbing");
@@ -731,6 +811,7 @@
     function preloadAllPhotos() {
         const urls = [
             "assets/images/reveal-photo.jpg",
+            "assets/images/wood-table.jpg",
             ...CONFIG.memories.map(m => m.image)
         ];
         const unique = Array.from(new Set(urls));
