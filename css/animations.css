@@ -203,6 +203,7 @@
 .final-content .final-title,
 .final-content .final-love,
 .final-content .final-message,
+.final-content .final-ilysm,
 .final-content .final-signature,
 .final-content .final-heart,
 .final-content .final-year,
@@ -235,26 +236,31 @@
     animation: finalLineReveal 1.6s ease 5.5s both;
 }
 
-/* 7.7s — "— your babe" */
-.final-content.playing .final-signature {
-    animation: finalScriptReveal 1.5s ease 7.7s both;
+/* 6.8s — excited ilysm paragraph */
+.final-content.playing .final-ilysm {
+    animation: finalLineReveal 1.6s ease 6.8s both;
 }
 
-/* 9.1s — glowing heart appears, then breathes gently */
+/* 8.6s — "— your babe" */
+.final-content.playing .final-signature {
+    animation: finalScriptReveal 1.5s ease 8.6s both;
+}
+
+/* 10.0s — glowing heart appears, then breathes gently */
 .final-content.playing .final-heart {
     animation:
-        finalHeartReveal 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 9.1s both,
-        finalHeartPulse 3.6s ease-in-out 10.8s infinite;
+        finalHeartReveal 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 10s both,
+        finalHeartPulse 3.6s ease-in-out 11.7s infinite;
 }
 
-/* 9.6s — 2027 */
+/* 10.5s — 2027 */
 .final-content.playing .final-year {
-    animation: fadeUp 1.3s ease 9.6s both;
+    animation: fadeUp 1.3s ease 10.5s both;
 }
 
-/* 10.4s — "Happy New Year, cutiee." */
+/* 11.3s — "Happy New Year, cutiee." */
 .final-content.playing .final-closing {
-    animation: finalClosingReveal 2s cubic-bezier(0.2, 0.8, 0.2, 1) 10.4s both;
+    animation: finalClosingReveal 2s cubic-bezier(0.2, 0.8, 0.2, 1) 11.3s both;
 }
 
 @keyframes finalHeadingReveal {

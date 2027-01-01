@@ -28,32 +28,32 @@
         memories: [
             {
                 image: "assets/images/memory-1.jpg",
-                caption: "A moment worth keeping",
+                caption: "Those eyes though",
                 date: "A special memory"
             },
             {
                 image: "assets/images/memory-2.jpg",
-                caption: "One of my favourite moments",
+                caption: "Glowing like a dream",
                 date: "A little happiness"
             },
             {
                 image: "assets/images/memory-3.jpg",
-                caption: "That beautiful day",
+                caption: "Too pretty for words",
                 date: "Never forgotten"
             },
             {
                 image: "assets/images/memory-4.jpg",
-                caption: "A memory close to my heart",
+                caption: "Literally a work of art",
                 date: "A little forever"
             },
             {
                 image: "assets/images/memory-5.jpg",
-                caption: "More moments like this",
+                caption: "Pure elegance",
                 date: "My favourite kind"
             },
             {
                 image: "assets/images/memory-6.jpg",
-                caption: "Here's to making more",
+                caption: "My favourite smile",
                 date: "2027"
             }
         ],
